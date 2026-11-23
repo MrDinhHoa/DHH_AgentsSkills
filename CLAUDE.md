@@ -2,6 +2,9 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+@AGENTS.md
+@PROJECT_HANDOFF.md
+
 ## Repo này là gì
 
 Nguồn duy nhất của skill và quy tắc dùng chung cho **Claude Code** và **Antigravity** trên nhiều máy Windows của người dùng. Không có build / lint / test - "chạy thử" = cài skill vào máy bằng `sync-skills` và mở phiên mới.
