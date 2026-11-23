@@ -17,7 +17,6 @@
 - Cài CLI `graphifyy 0.9.115` kèm extras `[pdf,office,mcp]` qua `uv tool install --force "graphifyy[pdf,office,mcp]"` và xác nhận import thành công (`pypdf`, `docx`, `openpyxl`, `mcp`).
 - Cập nhật `.gitignore` (thêm `graphify-out/`) và tạo `.graphifyignore` (loại trừ `skills/design-taste-frontend/assets/` khi chạy `/graphify` trên repo này).
 - Khởi tạo hệ thống tài liệu `AGENTS.md` và `PROJECT_HANDOFF.md`, đồng thời liên kết `@AGENTS.md` và `@PROJECT_HANDOFF.md` trong `CLAUDE.md`.
-- Cài `Muse Code CLI` (`muse` 1.4.25, `%LOCALAPPDATA%\Programs\muse`) và tích hợp vào `dieu-phoi-agent`, `cai-agent-tools.ps1`, `kiem-tra-may.ps1`, `README.md`, `AGENTS.md` (cờ `muse exec` đã kiểm chứng qua `--help`; chạy thử end-to-end chờ người dùng đăng nhập `muse` hoặc đặt `META_API_KEY`).
 
 ## Việc cần làm tiếp theo
 

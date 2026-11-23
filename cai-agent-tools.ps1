@@ -1,4 +1,4 @@
-# Cai cong cu agent (Node.js portable, Gemini CLI, ripgrep, lenh codex, agy, muse) - KHONG can quyen admin.
+# Cai cong cu agent (Node.js portable, Gemini CLI, ripgrep, lenh codex, agy) - KHONG can quyen admin.
 # Chay lai nhieu lan duoc: thu nao co roi thi bo qua.
 # Sau khi chay: mo terminal MOI, chay `gemini` 1 lan va nhap Gemini API key.
 param(
@@ -134,31 +134,6 @@ try {
   }
 } catch { Show-Err "agy: $($_.Exception.Message)"; $failed += 'agy' }
 
-# 7. Muse Code CLI (muse) - dung MUSE_NO_MODIFY_PATH=1 de giu nguyen %VAR% trong PATH qua Add-UserPath
-Show-Head "7. Muse Code CLI (muse)"
-try {
-  $museDir = Join-Path $env:LOCALAPPDATA 'Programs\muse'
-  $museCmd = Join-Path $museDir 'muse.cmd'
-  if ((Get-Command muse -ErrorAction SilentlyContinue) -or (Test-Path $museCmd)) { Show-Skip "Da co muse" }
-  else {
-    $tmp = Join-Path $env:TEMP 'agent-tools-muse'
-    New-Item -ItemType Directory -Force $tmp | Out-Null
-    $prevNoMod = $env:MUSE_NO_MODIFY_PATH
-    try {
-      $env:MUSE_NO_MODIFY_PATH = '1'
-      Invoke-WebRequest 'https://dev.meta.ai/install.ps1' -OutFile "$tmp\install.ps1" -UseBasicParsing
-      & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$tmp\install.ps1"
-      if ($LASTEXITCODE -ne 0) { throw "install.ps1 exit $LASTEXITCODE" }
-    } finally {
-      $env:MUSE_NO_MODIFY_PATH = $prevNoMod
-      Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
-    }
-    if (-not (Test-Path $museCmd)) { throw "khong thay $museCmd sau khi cai" }
-    Add-UserPath $museDir
-    Show-Ok "muse -> $museCmd"
-  }
-} catch { Show-Err "muse: $($_.Exception.Message)"; $failed += 'muse' }
-
 Show-Head "KET QUA"
 if ($failed) { Show-Err "Loi o: $($failed -join ', ') - xem thong bao phia tren." } else { Show-Ok "Xong tat ca." }
 Write-Host @"
@@ -171,5 +146,4 @@ Tiep theo:
   3. Kiem tra: codex login status
   4. Chay:  agy   -> dang nhap Google (tai khoan co goi AI Pro/Ultra), xong thoat.
      (Neu da dang nhap Antigravity IDE thi co the agy da dung chung, khong can.)
-  5. Chay:  muse  -> dang nhap Meta (hoac dat bien moi truong META_API_KEY).
 "@ -ForegroundColor Cyan
