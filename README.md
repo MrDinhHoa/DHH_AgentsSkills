@@ -8,7 +8,7 @@ rules\agent-skills-rules.md    ← quy tắc chung (cách quản lý skill), ch�
 sync-skills.ps1                ← git pull + cài skill + chèn quy tắc
 install.bat / install.ps1      ← cài lệnh `sync-skills` (1 lần mỗi máy)
 kiem-tra-may.bat / .ps1        ← kiểm tra máy trước khi cài công cụ agent (chỉ đọc)
-cai-agent-tools.bat / .ps1     ← cài Node portable, Gemini CLI, ripgrep, lệnh `codex` (không cần admin)
+cai-agent-tools.bat / .ps1     ← cài Node portable, Gemini CLI, ripgrep, lệnh `codex`, `agy`, `muse` (không cần admin)
 ```
 
 ### 1. Quy trình làm việc & Quản lý phiên
@@ -17,7 +17,7 @@ cai-agent-tools.bat / .ps1     ← cài Node portable, Gemini CLI, ripgrep, lệ
 | `bat-dau-phien` | `/bat-dau-phien [solution\|project\|số]` | Đầu phiên: đọc tài liệu (`AGENTS.md`, `PROJECT_HANDOFF.md`, các `CLAUDE.md`), kiểm tra git, báo cáo trạng thái + việc tiếp theo. Hỗ trợ chọn phạm vi theo Solution (.sln/.slnx), từng Project hoặc số thứ tự (tương tự csbuild). Chỉ đọc. |
 | `ket-thuc-phien` | `/ket-thuc-phien [số\|project] [ghi chú]` | Cuối phiên: cập nhật `CLAUDE.md` của project đã sửa, `PROJECT_HANDOFF.md`, `AGENTS.md`. Hỗ trợ chọn project theo số thứ tự hoặc tên trước khi cập nhật. Không commit. |
 | `sync-skills` | `/sync-skills` | Chạy lệnh `sync-skills` để cập nhật skill trên máy. |
-| `dieu-phoi-agent` | `/dieu-phoi-agent <project> <review\|sua\|hoi> <codex\|agy\|gemini\|ca-hai\|tu-chia>: <việc> [xong khi: <tiêu chí>]` | Điều phối Codex CLI, Antigravity CLI (`agy`, gói Google AI Pro) và Gemini CLI (API key) làm agent phụ chạy headless: giao việc, chạy song song trong worktree riêng, review chéo, nghiệm thu và gộp kết quả. Kèm `scripts\codex.cmd` tạo lệnh `codex` từ `codex.exe` trong extension Codex của Antigravity / VS Code. |
+| `dieu-phoi-agent` | `/dieu-phoi-agent <project> <review\|sua\|hoi> <codex\|agy\|gemini\|muse\|ca-hai\|tu-chia>: <việc> [xong khi: <tiêu chí>]` | Điều phối Codex CLI, Antigravity CLI (`agy`, gói Google AI Pro), Gemini CLI (API key) và Muse Code CLI (`muse`, Meta) làm agent phụ chạy headless: giao việc, chạy song song trong worktree riêng, review chéo, nghiệm thu và gộp kết quả. Kèm `scripts\codex.cmd` tạo lệnh `codex` từ `codex.exe` trong extension Codex của Antigravity / VS Code. |
 | `ve-mat-bang-ket-cau` | `/ve-mat-bang-ket-cau <tool\|agent> <mô tả bản vẽ>` | Vẽ mặt bằng dầm sàn lưới đều (trục, cột, dầm, sàn, kích thước, bảng thống kê) vào AutoCAD qua MCP `autocad-mcp`, theo mô tả tự nhiên (vd. `tool 15 nhịp ngang 10 nhịp đứng, cột 600, 8 con trỏ`). Chế độ `tool`: một lần gọi `draw_structural_plan agents=N`, có con trỏ màu IA-n. Chế độ `agent`: chia 4 agent AI vẽ song song. Kèm `scripts\gen_spec.py` dựng spec. |
 | `find-skills` | `/find-skills` | Hỗ trợ tìm kiếm, tra cứu và đề xuất kỹ năng từ hệ sinh thái mở skills.sh và GitHub. Nguồn: `vercel-labs/skills`. |
 | `graphify` | `/graphify [path\|url\|query\|path\|explain\|mindmap\|workflow]` | Biến codebase (cùng docs, SQL, config, PDF, ảnh, video) thành knowledge graph cục bộ (`graphify-out/graph.json`, `GRAPH_REPORT.md`, `graph.html`) bằng tree-sitter AST + Leiden communities để truy vấn kiến trúc, lần theo dependency và giảm đọc lại code; hỗ trợ xuất thêm sơ đồ cây `mindmap.html`/`mindmap.md` (`--mindmap`) và sơ đồ liên kết Class & Method `workflow.html`/`workflow.md` (`--workflow`). Cần CLI `graphifyy` (`uv tool install graphifyy`). Nguồn: `Graphify-Labs/graphify`. |
@@ -95,10 +95,10 @@ Nhấp đúp `kiem-tra-may.bat` (không cần admin). Script **chỉ đọc**, k
 
 | Mục | Nội dung |
 |---|---|
-| Phần mềm | `node`, `npm`, `git`, `winget`, `gemini`, `codex`, `claude`, `rg`; VS Code / Antigravity; `codex.exe` trong extension Codex; Codex đã đăng nhập chưa |
+| Phần mềm | `node`, `npm`, `git`, `winget`, `gemini`, `codex`, `agy`, `claude`, `muse`, `rg`; VS Code / Antigravity; `codex.exe` trong extension Codex; Codex đã đăng nhập chưa |
 | PATH | `~\.local\bin`, `%APPDATA%\npm` có trong PATH người dùng; ghi được vào `%APPDATA%\npm` không (để `npm i -g` không cần admin) |
 | Chính sách | Execution policy; có bị chặn chạy `.exe` trong thư mục người dùng không (AppLocker...) |
-| Mạng | Proxy (IE / WinHTTP / `HTTPS_PROXY`); kết nối tới OpenAI, Google, Anthropic, npm, GitHub, nodejs.org |
+| Mạng | Proxy (IE / WinHTTP / `HTTPS_PROXY`); kết nối tới OpenAI, Google, Anthropic, Meta (`dev.meta.ai`), npm, GitHub, nodejs.org |
 
 Kết quả lưu vào `kiem-tra-may.txt` trên Desktop. Chưa có repo trên máy đó: mở file `kiem-tra-may.ps1`, copy toàn bộ nội dung dán vào cửa sổ PowerShell.
 
@@ -112,10 +112,11 @@ Nhấp đúp `cai-agent-tools.bat`. Chạy lại nhiều lần được - thứ 
 4. **ripgrep** (winget, `--scope user`).
 5. **Lệnh `codex`**: copy `skills\dieu-phoi-agent\scripts\codex.cmd` vào `~\.local\bin` (dùng `codex.exe` trong extension Codex của Antigravity / VS Code).
 6. **Antigravity CLI (`agy`)**: trình cài chính chủ `antigravity.google/cli/install.ps1` → `%LOCALAPPDATA%\agy\bin`. Dùng gói Google AI Pro/Ultra.
+7. **Muse Code CLI (`muse`)**: trình cài chính chủ `dev.meta.ai/install.ps1` → `%LOCALAPPDATA%\Programs\muse` (giữ nguyên `%VAR%` trong PATH qua registry).
 
 Bước 0 đặt ExecutionPolicy `CurrentUser` = `RemoteSigned` nếu đang `Undefined`/`Restricted` (để chạy được `npm.ps1`, `gemini.ps1`).
 
-Xong: mở terminal mới → lấy API key tại [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → chạy `gemini`, chọn **Use Gemini API Key**, dán key → `codex login status` để kiểm tra Codex.
+Xong: mở terminal mới → lấy API key tại [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → chạy `gemini`, chọn **Use Gemini API Key**, dán key → `codex login status` để kiểm tra Codex → chạy `muse` để đăng nhập Meta (hoặc đặt `META_API_KEY`).
 Gemini CLI **không còn** cho đăng nhập bằng tài khoản Google cá nhân (báo "migrate to Antigravity"). Project chứa key chưa bật thanh toán = gói miễn phí (hết lượt thì báo lỗi, không mất tiền).
 
 ## Cập nhật skill

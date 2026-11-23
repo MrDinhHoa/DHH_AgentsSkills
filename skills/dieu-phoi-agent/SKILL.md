@@ -1,10 +1,10 @@
 ---
 name: dieu-phoi-agent
-description: Điều phối Codex CLI (OpenAI), Antigravity CLI agy và Gemini CLI (Google) làm agent phụ chạy headless - giao việc, chạy song song trong worktree riêng, review chéo, nghiệm thu và gộp kết quả. Dùng khi người dùng gõ /dieu-phoi-agent <project> <review|sua|hoi> <codex|agy|gemini|ca-hai|tu-chia>: <việc> [xong khi: <tiêu chí>], hoặc nhờ "giao cho Codex", "nhờ Gemini / Antigravity / agy", "cho Codex/Gemini review", "chạy song song nhiều agent", "lấy ý kiến thứ hai".
-argument-hint: "<project> <review|sua|hoi> <codex|agy|gemini|ca-hai|tu-chia>: <việc> [xong khi: <tiêu chí>]"
+description: Điều phối Codex CLI (OpenAI), Antigravity CLI agy, Gemini CLI (Google) và Muse Code CLI (Meta) làm agent phụ chạy headless - giao việc, chạy song song trong worktree riêng, review chéo, nghiệm thu và gộp kết quả. Dùng khi người dùng gõ /dieu-phoi-agent <project> <review|sua|hoi> <codex|agy|gemini|muse|ca-hai|tu-chia>: <việc> [xong khi: <tiêu chí>], hoặc nhờ "giao cho Codex/Muse", "nhờ Gemini / Antigravity / agy / Muse", "cho Codex/Gemini/Muse review", "chạy song song nhiều agent", "lấy ý kiến thứ hai".
+argument-hint: "<project> <review|sua|hoi> <codex|agy|gemini|muse|ca-hai|tu-chia>: <việc> [xong khi: <tiêu chí>]"
 ---
 
-# Điều phối Codex & Gemini
+# Điều phối Codex, Gemini & Muse
 
 Bạn (agent chính) là **người điều phối**: chia việc, viết đề bài, gọi agent phụ qua dòng lệnh, rồi **tự kiểm tra** kết quả trước khi báo người dùng. Agent phụ không thấy hội thoại hiện tại - đề bài phải tự đủ ngữ cảnh.
 
@@ -18,7 +18,7 @@ Bạn (agent chính) là **người điều phối**: chia việc, viết đề 
 |---|---|---|
 | `<project>` | Tên repo / thư mục (tìm theo thư mục cha chung, rồi `~\.agent-skills\paths.json`) | Hỏi lại người dùng |
 | `<chế độ>` | `review` - chỉ đọc, báo lỗi · `sua` - sửa code trong worktree · `hoi` - hỏi ý kiến, so sánh câu trả lời | `review` |
-| `<ai>` | `codex` · `agy` (Antigravity CLI, gói Google AI Pro) · `gemini` (Gemini CLI, API key) · `ca-hai` (Codex + phía Google: `agy` nếu có, không thì `gemini`) · `tu-chia` (agent chính tự chia việc) | `ca-hai` |
+| `<ai>` | `codex` · `agy` (Antigravity CLI, gói Google AI Pro) · `gemini` (Gemini CLI, API key) · `muse` (Muse Code CLI, tài khoản Meta / `META_API_KEY`) · `ca-hai` (Codex + phía Google: `agy` nếu có, không thì `gemini`) · `tu-chia` (agent chính tự chia việc) | `ca-hai` |
 | `<việc cần làm>` | Mô tả cụ thể, có thể kèm file / thư mục | Bắt buộc - thiếu thì hỏi |
 | `xong khi:` | `build pass`, `test pass`, hành vi mong muốn | Tự đặt tiêu chí hợp lý và nói rõ với người dùng |
 
@@ -27,6 +27,7 @@ Ví dụ:
 ```
 /dieu-phoi-agent DHH_AgentsSkills review ca-hai: kiểm tra cai-agent-tools.ps1
 /dieu-phoi-agent QLDA sua codex: sửa lỗi null khi lưu hợp đồng ở ContractService.cs xong khi: dotnet test pass
+/dieu-phoi-agent QLDA sua muse: bổ sung unit test cho OrderService.cs xong khi: dotnet test pass
 /dieu-phoi-agent QLDA sua tu-chia: Codex thêm API xuất Excel, Gemini viết test cho API đó xong khi: build + test pass
 /dieu-phoi-agent QLDA hoi ca-hai: nên dùng Dapper hay EF Core cho màn hình báo cáo?
 ```
@@ -41,13 +42,16 @@ Chế độ `sua`: worktree tạo từ commit mới nhất → thay đổi **ch�
 codex --version; codex login status
 agy --version        # Antigravity CLI (%LOCALAPPDATA%\agy\bin)
 gemini --version
+muse --version       # Muse Code CLI (%LOCALAPPDATA%\Programs\muse)
 ```
 
 - **`agy` chưa có**: `irm https://antigravity.google/cli/install.ps1 | iex` (cài vào `%LOCALAPPDATA%\agy\bin`, không cần admin; nên tải script về đọc trước khi chạy). Đăng nhập: chạy `agy` một lần (tài khoản Google có AI Pro/Ultra); đã đăng nhập Antigravity IDE thì thường dùng chung, không cần.
 
+- **`muse` chưa có**: chạy `cai-agent-tools.bat` hoặc tải `https://dev.meta.ai/install.ps1` (nên đọc trước khi chạy; đặt `$env:MUSE_NO_MODIFY_PATH='1'` nếu tự chạy để không làm bung các mục `%VAR%` trong PATH, rồi tự thêm `%LOCALAPPDATA%\Programs\muse` qua registry). Đăng nhập: chạy `muse` (hoặc `muse login`) một lần để đăng nhập qua trình duyệt, hoặc dùng Meta API key cho headless/CI (`$env:META_API_KEY` hay `printf '%s' "$KEY" | muse auth set --api-key-stdin`).
+
 - **`codex` không có trong PATH** nhưng đã cài extension Codex (`openai.chatgpt`) trong Antigravity / VS Code: copy `scripts\codex.cmd` của skill này vào một thư mục có trong PATH (vd. `~\.local\bin`). Script tự tìm `codex.exe` kèm extension, bản mới nhất. Đăng nhập dùng chung với extension (`~\.codex\auth.json`).
 - **Chưa có gì cả**: Codex → cài extension Codex, hoặc `npm i -g @openai/codex`; Gemini → `npm i -g @google/gemini-cli` (cần Node.js). Cả hai cài được **không cần quyền admin** (npm global mặc định nằm trong `%APPDATA%\npm`; Node có bản zip portable). Lần đầu chạy `codex login` / `gemini` ở chế độ tương tác để đăng nhập - việc này người dùng tự làm. Gemini CLI chỉ còn dùng **API key** (aistudio.google.com/apikey, chọn "Use Gemini API Key"): từ 18/6/2026 Gemini CLI ngừng phục vụ tài khoản cá nhân (Free / AI Pro / AI Ultra) - những tài khoản này dùng **`agy`**.
-- **Chi phí**: Codex đăng nhập ChatGPT → trừ hạn mức gói ChatGPT; `agy` → trừ hạn mức gói Google AI Pro/Ultra; Gemini API key → gói miễn phí nếu project chưa bật thanh toán, ngược lại tính tiền theo token; phần điều phối/kiểm chứng tính vào agent chính.
+- **Chi phí**: Codex đăng nhập ChatGPT → trừ hạn mức gói ChatGPT; `agy` → trừ hạn mức gói Google AI Pro/Ultra; Gemini API key → gói miễn phí nếu project chưa bật thanh toán, ngược lại tính tiền theo token; Muse → trừ hạn mức tài khoản Meta (`muse login`) hoặc token theo `META_API_KEY`; phần điều phối/kiểm chứng tính vào agent chính.
 - Antigravity IDE **không** điều khiển được từ dòng lệnh (lệnh `antigravity-ide chat` đã thử, không mở được agent). Muốn phối hợp với agent trong IDE thì qua file (task/handoff), người dùng tự mở.
 
 ## 1. Khi nào giao, giao cho ai
@@ -127,6 +131,26 @@ Get-Content <task.md> -Raw | gemini --skip-trust --approval-mode yolo -p "Thực
 - Chế độ headless không có ai bấm duyệt: `default` / `auto_edit` sẽ bị kẹt hoặc bị từ chối khi agent cần chạy lệnh → dùng `plan` (chỉ đọc) hoặc `yolo` (trong worktree cách ly).
 - `-o json` nếu cần lấy kết quả có cấu trúc.
 
+### Muse (`muse exec`)
+
+```powershell
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$OutputEncoding = New-Object Text.UTF8Encoding $false
+
+# Chỉ đọc (review, hỏi) — tắt ghi file, tắt shell và tắt hỏi người dùng
+muse exec --workspace <thư mục> --prompt-file <task.md> --disable-write --disable-shell --disable-request-user-input --approval-mode never
+
+# Được sửa file (chỉ trong worktree riêng) — giữ sandbox mặc định, tắt hỏi duyệt giữa chừng
+muse exec --workspace <worktree> --prompt-file <task.md> --disable-request-user-input --approval-mode never --trust-workspace
+```
+
+- Nên truyền đề bài qua `--prompt-file <task.md>` thay vì tham số dòng lệnh để tránh lỗi quote / UTF-8 trên Windows PowerShell 5.1.
+- Cờ tùy chọn (đã kiểm chứng qua `muse exec --help` bản 1.4.25; chạy thật end-to-end chờ người dùng đăng nhập):
+  - `--json`: xuất chuỗi sự kiện JSONL ra stdout; `--output-schema <file>`: ép kết quả cuối theo JSON schema.
+  - `--model <id>` (xem `muse exec --list-models`), `--reasoning-effort <none|minimal|low|medium|high|xhigh|max|ultra>`, `--max-model-steps <N>`.
+  - `--yolo`: tắt cả duyệt lệnh lẫn sandbox và tự tin cậy workspace — **chỉ** dùng trong worktree cách ly và khi người dùng cho phép rõ ràng.
+  - Đặt `$env:MUSE_NO_AUTO_UPDATE = '1'` nếu muốn khóa phiên bản không tự cập nhật khi chạy tự động.
+
 ### Thời gian chạy
 
 Agent phụ thường mất vài phút. Chạy nền (background) với giới hạn thời gian rộng (≥ 10 phút), nhiều agent thì chạy song song; trong lúc chờ có thể làm phần việc khác.
@@ -138,6 +162,7 @@ Không bao giờ để hai agent (kể cả bạn) sửa cùng một thư mục 
 ```powershell
 git -C <repo> worktree add ..\<repo>-codex -b agent/codex-<việc>
 git -C <repo> worktree add ..\<repo>-gemini -b agent/gemini-<việc>
+git -C <repo> worktree add ..\<repo>-muse -b agent/muse-<việc>
 ```
 
 Repo chưa dùng git → copy thư mục ra chỗ khác, hoặc chỉ giao việc chỉ đọc.

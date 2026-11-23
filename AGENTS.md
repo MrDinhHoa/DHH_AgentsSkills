@@ -12,7 +12,7 @@ rules\agent-skills-rules.md  ← quy tắc dùng chung, tự động chèn vào 
 sync-skills.ps1              ← git pull + cài skill vào Claude Code & Antigravity + chèn quy tắc
 install.bat / install.ps1    ← cài lệnh `sync-skills` vào ~\.local\bin (chạy 1 lần mỗi máy)
 kiem-tra-may.bat / .ps1      ← kiểm tra môi trường máy công ty / không quyền admin (chỉ đọc)
-cai-agent-tools.bat / .ps1   ← cài Node portable, Gemini CLI, ripgrep, codex, agy (phạm vi user)
+cai-agent-tools.bat / .ps1   ← cài Node portable, Gemini CLI, ripgrep, codex, agy, muse (phạm vi user)
 .gitignore                   ← bỏ qua *.tmp, *.log, .vs/, graphify-out/
 .graphifyignore              ← loại trừ skills/design-taste-frontend/assets/ khi chạy /graphify
 ```

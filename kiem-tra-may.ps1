@@ -1,4 +1,4 @@
-# Kiem tra may truoc khi cai cong cu agent (Claude Code, Codex, Gemini CLI).
+# Kiem tra may truoc khi cai cong cu agent (Claude Code, Codex, Gemini CLI, Antigravity, Muse).
 # CHI DOC - khong cai, khong sua gi. Chay duoc khong can quyen admin.
 # Ket qua duoc luu them vao file kiem-tra-may.txt tren Desktop.
 
@@ -18,7 +18,7 @@ $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIden
 Write-Host "Dang chay quyen admin: $isAdmin"
 
 Show-Head "1. PHAN MEM"
-foreach ($c in 'node','npm','git','winget','gemini','codex','agy','claude','rg') {
+foreach ($c in 'node','npm','git','winget','gemini','codex','agy','claude','muse','rg') {
   $x = Get-Command $c -ErrorAction SilentlyContinue
   if ($x) {
     $v = try { & $c --version 2>$null | Select-Object -First 1 } catch { '?' }
@@ -33,6 +33,7 @@ $codexExt = foreach ($r in "$env:USERPROFILE\.antigravity-ide\extensions","$env:
 }
 if ($codexExt) { $codexExt | ForEach-Object { Show-Ok "codex.exe trong extension: $($_.FullName)" } } else { Show-No "Extension Codex (openai.chatgpt) trong Antigravity / VS Code" }
 if (Test-Path "$env:LOCALAPPDATA\agy\bin\agy.exe") { Show-Ok "agy.exe: $env:LOCALAPPDATA\agy\bin\agy.exe" } else { Show-No "Antigravity CLI (agy)" }
+if (Test-Path "$env:LOCALAPPDATA\Programs\muse\muse.cmd") { Show-Ok "muse.cmd: $env:LOCALAPPDATA\Programs\muse\muse.cmd" } else { Show-No "Muse Code CLI (muse)" }
 if (Test-Path "$env:USERPROFILE\.codex\auth.json") { Show-Ok "Codex da dang nhap (~\.codex\auth.json)" } else { Show-No "Codex chua dang nhap" }
 
 Show-Head "2. PATH NGUOI DUNG"
@@ -63,7 +64,7 @@ netsh winhttp show proxy | Write-Host
 
 Show-Head "6. KET NOI MANG"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-foreach ($u in 'https://api.openai.com','https://chatgpt.com','https://auth.openai.com','https://generativelanguage.googleapis.com','https://accounts.google.com','https://api.anthropic.com','https://claude.ai','https://registry.npmjs.org','https://github.com','https://nodejs.org') {
+foreach ($u in 'https://api.openai.com','https://chatgpt.com','https://auth.openai.com','https://generativelanguage.googleapis.com','https://accounts.google.com','https://api.anthropic.com','https://claude.ai','https://dev.meta.ai','https://api.meta.ai','https://registry.npmjs.org','https://github.com','https://nodejs.org') {
   try { $null = Invoke-WebRequest $u -Method Head -UseBasicParsing -TimeoutSec 10; Show-Ok $u }
   catch {
     if ($_.Exception.Response) { Show-Ok "$u (HTTP $([int]$_.Exception.Response.StatusCode))" }
