@@ -21,6 +21,7 @@ cai-agent-tools.bat / .ps1     ← cài Node portable, Gemini CLI, ripgrep, lệ
 | `ve-mat-bang-ket-cau` | `/ve-mat-bang-ket-cau <tool\|agent> <mô tả bản vẽ>` | Vẽ mặt bằng dầm sàn lưới đều (trục, cột, dầm, sàn, kích thước, bảng thống kê) vào AutoCAD qua MCP `autocad-mcp`, theo mô tả tự nhiên (vd. `tool 15 nhịp ngang 10 nhịp đứng, cột 600, 8 con trỏ`). Chế độ `tool`: một lần gọi `draw_structural_plan agents=N`, có con trỏ màu IA-n. Chế độ `agent`: chia 4 agent AI vẽ song song. Kèm `scripts\gen_spec.py` dựng spec. |
 | `find-skills` | `/find-skills` | Hỗ trợ tìm kiếm, tra cứu và đề xuất kỹ năng từ hệ sinh thái mở skills.sh và GitHub. Nguồn: `vercel-labs/skills`. |
 | `graphify` | `/graphify [path\|url\|query\|path\|explain\|mindmap\|workflow]` | Biến codebase (cùng docs, SQL, config, PDF, ảnh, video) thành knowledge graph cục bộ (`graphify-out/graph.json`, `GRAPH_REPORT.md`, `graph.html`) bằng tree-sitter AST + Leiden communities để truy vấn kiến trúc, lần theo dependency và giảm đọc lại code; hỗ trợ xuất thêm sơ đồ cây `mindmap.html`/`mindmap.md` (`--mindmap`) và sơ đồ liên kết Class & Method `workflow.html`/`workflow.md` (`--workflow`). Cần CLI `graphifyy` (`uv tool install graphifyy`). Nguồn: `Graphify-Labs/graphify`. |
+| `youtube-analyze` | `/youtube-analyze <URL> [yêu cầu]` | Đọc metadata, chapters và transcript video YouTube cục bộ qua `uv` (`youtube-transcript-api` + `yt-dlp`), miễn phí không cần API key, rồi tóm tắt/phân tích theo mốc thời gian. |
 
 ### 2. Thiết kế UI/UX & Frontend
 | Skill | Lệnh | Việc làm |
