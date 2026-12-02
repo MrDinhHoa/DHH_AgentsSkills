@@ -1,6 +1,6 @@
 # DHH_AgentsSkills
 
-Skill và quy tắc dùng chung cho **Claude Code** và **Antigravity**, đồng bộ giữa các máy qua git.
+Skill và quy tắc dùng chung cho **Claude Code**, **Antigravity** và **Codex**, đồng bộ giữa các máy qua git.
 
 ```
 skills\<tên>\SKILL.md          ← các skill
@@ -133,6 +133,7 @@ Gemini CLI **không còn** cho đăng nhập bằng tài khoản Google cá nhâ
 Skill được cài vào:
 - Claude Code: `~\.claude\skills\<tên>\`
 - Antigravity: `~\.gemini\config\skills\<tên>\`
+- Codex: `~\.codex\skills\<tên>\` (theo `CODEX_HOME` nếu có đặt; thư mục `.system` của Codex không bị đụng tới)
 
 Mỗi skill đã cài có file `.agent-skills` đánh dấu — `sync-skills` chỉ ghi đè / gỡ những skill có dấu này, không đụng skill khác. **Không sửa bản đã cài**, vì lần sync sau sẽ bị ghi đè.
 
@@ -141,6 +142,7 @@ Mỗi skill đã cài có file `.agent-skills` đánh dấu — `sync-skills` ch
 Nội dung `rules\agent-skills-rules.md` được chèn vào file hướng dẫn toàn cục của từng công cụ (nạp ở mọi project):
 - Claude Code: `~\.claude\CLAUDE.md`
 - Antigravity: `~\.gemini\config\AGENTS.md`
+- Codex: `~\.codex\AGENTS.md`
 
 Khối được bao giữa `<!-- BEGIN agent-skills ... -->` và `<!-- END agent-skills -->`. Mỗi lần sync chỉ thay phần giữa 2 dấu này — **nội dung khác bạn tự viết trong 2 file đó được giữ nguyên**. File chưa có thì được tạo mới.
 Sửa quy tắc: sửa `rules\agent-skills-rules.md` → `sync-skills -NoPull` → commit + push.

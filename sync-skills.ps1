@@ -1,10 +1,12 @@
 # ==============================================================
-# sync-skills: dong bo skill dung chung cho Claude Code + Antigravity
+# sync-skills: dong bo skill dung chung cho Claude Code + Antigravity + Codex
 #   1. git pull repo DHH_AgentsSkills (bo qua bang -NoPull)
 #   2. Copy skills\* vao:
 #        - $HOME\.claude\skills           (Claude Code)
 #        - $HOME\.gemini\config\skills    (Antigravity)
+#        - $CODEX_HOME\skills             (Codex; mac dinh $HOME\.codex)
 #   3. Go cac skill da bi xoa khoi repo (chi skill do script nay cai)
+#   4. Chen quy tac chung vao CLAUDE.md / AGENTS.md toan cuc cua tung agent
 # ==============================================================
 param(
     [switch]$NoPull,
@@ -18,9 +20,14 @@ $repo = $PSScriptRoot
 $srcRoot = Join-Path $repo 'skills'
 $marker = '.agent-skills'   # file danh dau skill do script nay quan ly
 
+# Codex doc skill va AGENTS.md toan cuc trong CODEX_HOME (mac dinh ~\.codex).
+# Thu muc ~\.codex\skills\.system la skill he thong cua Codex: khong co file danh dau nen khong bi dung toi.
+$codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
+
 $targets = [ordered]@{
     'Claude Code' = Join-Path $HOME '.claude\skills'
     'Antigravity' = Join-Path $HOME '.gemini\config\skills'
+    'Codex'       = Join-Path $codexHome 'skills'
 }
 
 # ---------- 1. git pull ----------
@@ -90,6 +97,7 @@ $rulesFile = Join-Path $repo 'rules\agent-skills-rules.md'
 $ruleTargets = [ordered]@{
     'Claude Code' = Join-Path $HOME '.claude\CLAUDE.md'
     'Antigravity' = Join-Path $HOME '.gemini\config\AGENTS.md'
+    'Codex'       = Join-Path $codexHome 'AGENTS.md'
 }
 if (Test-Path $rulesFile) {
     $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -119,4 +127,4 @@ if (Test-Path $rulesFile) {
     }
 }
 
-Write-Host "`nXong. Mo phien moi cua Claude Code / Antigravity de nhan skill moi." -ForegroundColor Green
+Write-Host "`nXong. Mo phien moi cua Claude Code / Antigravity / Codex de nhan skill moi." -ForegroundColor Green

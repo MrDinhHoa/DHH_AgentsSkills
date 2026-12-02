@@ -1,14 +1,18 @@
 # PROJECT_HANDOFF.md
 
-- **Thời gian cập nhật:** 01/12/2026
+- **Thời gian cập nhật:** 02/12/2026
 
 ## Trạng thái chung
 
 - **Build / Kiểm thử:** Repo không có bước build/test tự động; kiểm chứng bằng `sync-skills -NoPull` và kiểm tra file đích.
-- **Tổng số skill hiện có:** **50 skill** (đã đồng bộ đầy đủ vào `~\.claude\skills` và `~\.gemini\config\skills`).
-- **Git:** Nhánh `main`, các thay đổi của phiên `01/12/2026` (`skills/youtube-analyze/`, `README.md`, `PROJECT_HANDOFF.md`) **chưa commit**.
+- **Tổng số skill hiện có:** **50 skill** (đã đồng bộ đầy đủ vào `~\.claude\skills`, `~\.gemini\config\skills` và `~\.codex\skills`).
+- **Git:** Nhánh `main`, thay đổi đến phiên `02/12/2026` đã commit và push.
 
 ## Nhật ký phiên
+
+### 02/12/2026 — Claude Code
+- `sync-skills.ps1` thêm đích **Codex**: skill → `$CODEX_HOME\skills` (mặc định `~\.codex\skills`, không đụng `.system`), quy tắc chung → `~\.codex\AGENTS.md`. Cập nhật `rules\agent-skills-rules.md`, `skills\sync-skills\SKILL.md`, `README.md`, `AGENTS.md`, `CLAUDE.md`.
+- Chạy `sync-skills -NoPull`: 50 skill vào cả 3 đích; `codex exec` xác nhận thấy `bat-dau-phien`, `ket-thuc-phien`, `sync-skills`, `dieu-phoi-agent` và khối quy tắc.
 
 ### 01/12/2026 — Antigravity
 - Tạo mới skill `youtube-analyze` (`skills/youtube-analyze/SKILL.md` + `scripts/fetch_youtube.py`) đọc metadata, chapters và transcript YouTube cục bộ qua `uv` (`youtube-transcript-api` + `yt-dlp`), miễn phí không cần API key.
@@ -25,5 +29,5 @@
 
 ## Việc cần làm tiếp theo
 
-- Commit và push các thay đổi của phiên `01/12/2026` lên GitHub (`origin/main`) khi người dùng yêu cầu.
+- Chạy `sync-skills` trên máy khác để Codex ở đó cũng nhận skill.
 - *(Tùy chọn)* Thiết kế và tạo skill `revit-to-etabs` kết nối `revit-mcp` → `etabs-mcp` theo kiến trúc file JSON trung gian + batch qua `send_code_to_revit` / `send_code_to_etabs` để tối ưu chi phí token.
