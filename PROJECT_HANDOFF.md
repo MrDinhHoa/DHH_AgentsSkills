@@ -1,14 +1,19 @@
 # PROJECT_HANDOFF.md
 
-- **Thời gian cập nhật:** 02/12/2026
+- **Thời gian cập nhật:** 04/12/2026
 
 ## Trạng thái chung
 
 - **Build / Kiểm thử:** Repo không có bước build/test tự động; kiểm chứng bằng `sync-skills -NoPull` và kiểm tra file đích.
 - **Tổng số skill hiện có:** **52 skill** (đã đồng bộ đầy đủ vào `~\.claude\skills`, `~\.gemini\config\skills` và `~\.codex\skills`).
-- **Git:** Nhánh `main`, thay đổi đến phiên `02/12/2026` (gồm chuyển 2 skill) đã commit và push.
+- **Git:** Nhánh `main`, thay đổi đến phiên `04/12/2026` đã commit và push (`4d38346`).
 
 ## Nhật ký phiên
+
+### 04/12/2026 — Claude Code
+- Sau khi tổ chức lại workspace (thư mục `Structure MCP` nay có dấu cách): `doi-ten-dam-xy/scripts/beam_xy.py` tìm repo anh em theo cả tên `Structure-MCP` và `Structure MCP`.
+- Tạo `~\.agent-skills\paths.json` trên máy chính (ánh xạ `CS_PiBIM`, `Structure-MCP` sang vị trí mới) và chạy lại `install.bat` để `sync-skills` trỏ đúng vị trí repo.
+- Thêm script ngoài repo `git-commit-all` (thư mục `01_Script` của workspace, chưa nằm trong git): quét mọi repo có thay đổi, hỏi từng repo, bỏ qua file bí mật, tùy chọn push. Đã thử trong thư mục thử; phần hỏi đáp khi chạy tay và trường hợp push bị từ chối chưa kiểm thử.
 
 ### 02/12/2026 — Claude Code
 - `sync-skills.ps1` thêm đích **Codex**: skill → `$CODEX_HOME\skills` (mặc định `~\.codex\skills`, không đụng `.system`), quy tắc chung → `~\.codex\AGENTS.md`. Cập nhật `rules\agent-skills-rules.md`, `skills\sync-skills\SKILL.md`, `README.md`, `AGENTS.md`, `CLAUDE.md`.
