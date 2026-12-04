@@ -51,7 +51,9 @@ def find_project():
             text = f.read()
         if ":" in text:
             repo = text.split(":", 1)[1].strip()
-            candidates.append(os.path.join(os.path.dirname(repo), PROJECT_NAME))
+            # tên thư mục khác nhau giữa các máy: "Structure-MCP" hoặc "Structure MCP"
+            for name in (PROJECT_NAME, PROJECT_NAME.replace("-", " ")):
+                candidates.append(os.path.join(os.path.dirname(repo), name))
     paths_json = os.path.join(os.path.expanduser("~"), ".agent-skills", "paths.json")
     if os.path.isfile(paths_json):
         try:
