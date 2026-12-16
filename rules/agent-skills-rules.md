@@ -1,3 +1,9 @@
+## Ngôn ngữ trả lời
+
+- **Luôn trả lời người dùng bằng tiếng Việt**: câu trả lời cuối, ghi chú giữa các bước, câu hỏi xác nhận, báo cáo kết quả, tóm tắt. Áp dụng cả khi tài liệu, code hay kết quả tool viết bằng tiếng Anh.
+- Giữ nguyên thuật ngữ kỹ thuật, tên lệnh, tên file, tên layer, tên hàm và nội dung code. Comment / tài liệu trong repo theo quy ước sẵn có của repo đó.
+- Chỉ dùng ngôn ngữ khác khi người dùng yêu cầu rõ, hoặc khi viết nội dung cho người đọc khác cần ngôn ngữ đó.
+
 ## Skill & quy tắc dùng chung - repo `DHH_AgentsSkills`
 
 - Mọi skill dùng chung (vd. `bat-dau-phien`, `ket-thuc-phien`, `sync-skills`) và khối quy tắc này có **nguồn duy nhất** là repo `DHH_AgentsSkills` (GitHub private `MrDinhHoa/DHH_AgentsSkills`). Vị trí trên máy này: `{{AGENT_SKILLS_DIR}}`.
