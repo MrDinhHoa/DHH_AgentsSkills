@@ -1,14 +1,18 @@
 # PROJECT_HANDOFF.md
 
-- **Thời gian cập nhật:** 04/12/2026
+- **Thời gian cập nhật:** 16/12/2026
 
 ## Trạng thái chung
 
 - **Build / Kiểm thử:** Repo không có bước build/test tự động; kiểm chứng bằng `sync-skills -NoPull` và kiểm tra file đích.
 - **Tổng số skill hiện có:** **52 skill** (đã đồng bộ đầy đủ vào `~\.claude\skills`, `~\.gemini\config\skills` và `~\.codex\skills`).
-- **Git:** Nhánh `main`, thay đổi đến phiên `04/12/2026` đã commit và push (`4d38346`).
+- **Git:** Nhánh `main`, thay đổi đến phiên `16/12/2026` đã commit và push (`582e42a`).
 
 ## Nhật ký phiên
+
+### 16/12/2026 — Claude Code
+- `rules\agent-skills-rules.md`: thêm mục **"Ngôn ngữ trả lời"** ở đầu - luôn trả lời người dùng bằng tiếng Việt (câu trả lời, ghi chú giữa các bước, câu hỏi xác nhận, báo cáo), giữ nguyên thuật ngữ / tên lệnh / tên file / code; chỉ đổi ngôn ngữ khi người dùng yêu cầu hoặc viết cho người đọc khác.
+- Chạy `sync-skills -NoPull`: 52 skill vào cả 3 đích, quy tắc chèn vào `~\.claude\CLAUDE.md`, `~\.gemini\config\AGENTS.md`, `~\.codex\AGENTS.md` (đã kiểm tra có dòng mới). Commit và push `582e42a`.
 
 ### 04/12/2026 — Claude Code
 - Sau khi tổ chức lại workspace (thư mục `Structure MCP` nay có dấu cách): `doi-ten-dam-xy/scripts/beam_xy.py` tìm repo anh em theo cả tên `Structure-MCP` và `Structure MCP`.
@@ -35,5 +39,5 @@
 
 ## Việc cần làm tiếp theo
 
-- Chạy `sync-skills` trên máy khác để cả 3 agent ở đó nhận skill (máy đó cũng cần `git pull` repo Structure-MCP).
+- Chạy `sync-skills` trên máy khác để cả 3 agent ở đó nhận skill và quy tắc trả lời tiếng Việt mới (máy đó cũng cần `git pull` repo Structure-MCP).
 - *(Tùy chọn)* Thiết kế và tạo skill `revit-to-etabs` kết nối `revit-mcp` → `etabs-mcp` theo kiến trúc file JSON trung gian + batch qua `send_code_to_revit` / `send_code_to_etabs` để tối ưu chi phí token.
